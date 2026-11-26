@@ -1,0 +1,36 @@
+const express = require('express')
+const path = require('path')
+const fs = require('fs')
+
+const app = express()
+
+const PORT = 3000
+
+app.use(express.static(path.join(__dirname, "public")))
+
+const partials = fileName => fs.readFileSync(path.join(__dirname, '/public/partials/', fileName), {encoding: 'utf8'})
+const header = partials('header.html')
+const footer = partials('footer.html')
+
+function sendTemplatedFile(req, res, fileName, args) {
+    let html = fs.readFileSync(path.join(__dirname, "public/html/", fileName), {encoding: 'utf8'})
+    html = html.replace('<!--HEADER-->', header)
+    html = html.replace('<!--FOOTER-->', footer)
+
+    if (args) {
+        let keys = args.keys()
+        keys.forEach(key => {
+            html = html.replace(`<!--${key}-->`, args[key])
+        });
+    }
+
+    res.send(html)
+}
+
+app.get('/', (req, res) => {
+    sendTemplatedFile(req, res, "index.html")
+})
+
+app.listen(PORT, () => {
+    console.log("Listening at http://localhost:3000/")
+})
