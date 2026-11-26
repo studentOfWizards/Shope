@@ -26,6 +26,11 @@ function sendTemplatedFile(req, res, fileName, args) {
     res.send(html)
 }
 
+module.exports = sendTemplatedFile
+
+const productsRouter = app.use('/Products', require('./routes/products.js'))
+const apiRouter = app.use('/api', require('./routes/api.js'))
+
 app.get('/', (req, res) => {
     sendTemplatedFile(req, res, "index.html")
 })
