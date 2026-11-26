@@ -2,9 +2,13 @@ const express = require('express')
 const path = require('path')
 const fs = require('fs')
 
+
 const app = express()
 
 const PORT = 3000
+const IP = '192.168.0.33'
+
+module.exports = IP
 
 app.use(express.static(path.join(__dirname, "public")))
 
