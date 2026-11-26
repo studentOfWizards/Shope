@@ -23,7 +23,7 @@ function sendTemplatedFile(req, res, fileName, args) {
             html = html.replace(`<!--${key}-->`, args[key])
         });
     }
-
+    console.log(html)
     res.send(html)
 }
 
