@@ -7,12 +7,13 @@ const sendTemplatedFile  = require('../app.js')
 const router = express.Router()
 
 function isAuthenticated(req, res, next) {
-    console.log(req.session)
-    if (req.session) next()
+    console.log("RSU", req.session.user)
+    if (req.session.user) {console.log("LOGGED IN"); next()}
     else next('route')
 }
 
 router.get('/', isAuthenticated, (req, res) => {
+    console.log("Account")
     sendTemplatedFile(req, res, "account.html")
 })
 
@@ -66,10 +67,8 @@ router.post('/Register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 12)
     console.log("HP", hashedPassword)
     stmtCreateAccount.run(username, firstName, lastName, hashedPassword)
-})
-
-router.get('/Login', isAuthenticated, (req, res) => {
-    res.redirect('/Account')
+    res.redirect('/Account/Login')
+    return
 })
 
 router.get('/AdminLogin', isAuthenticated, (req, res) => {
@@ -131,7 +130,8 @@ router.post('/Login', async (req, res) => {
     else {
         const match = await bcrypt.compare(password, customer[0].customer_hashedPassword)
         if (match) {
-            return res.send("200")
+            req.session.user = customer[0].customer_username
+            res.redirect('/Account')
         }
         else {
             return res.status(404).json({error: 'Invalid username or password.'})

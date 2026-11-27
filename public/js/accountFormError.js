@@ -21,5 +21,6 @@ accountForm.addEventListener('submit', async (e) => {
     }
     else {
         banner.hidden = true
+        window.location.href = '/Account'
     }
 })

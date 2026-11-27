@@ -1,15 +1,28 @@
+const https = require('https')
+const http = require('http')
 const express = require('express')
+const session = require('express-session')
 const path = require('path')
 const fs = require('fs')
-
+var key = fs.readFileSync(__dirname + '/certs/example.key');
+var cert = fs.readFileSync(__dirname + '/certs/example.crt');
+var options = {
+  key: key,
+  cert: cert
+};
 
 const app = express()
 app.use(express.json())
 app.use(express.urlencoded())
 
-const PORT = 3000
-const IP = '192.168.0.33'
+app.use(session({
+    secret: 'secret-key-goes-here',
+    resave: false,
+    saveUninitialized: true
+}))
 
+const PORT = 8443
+const IP = '192.168.0.33'
 module.exports = IP
 
 app.use(express.static(path.join(__dirname, "public")))
@@ -42,6 +55,14 @@ app.get('/', (req, res) => {
     sendTemplatedFile(req, res, "index.html")
 })
 
-app.listen(PORT, () => {
-    console.log("Listening at http://localhost:3000/")
+var server = http.createServer(app);
+
+server.listen(8080, () => {
+    console.log("Listening at http://localhost:8080/")
+})
+
+var server = https.createServer(options, app);
+
+server.listen(8443, () => {
+    console.log("Listening at https://localhost:8443/")
 })
