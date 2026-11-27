@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Title</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+        <link href="/css/style.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <!--HEADER-->
+        <main>
+            <div class="container-fluid col-xl-6 col-lg-9 col-md-10 col-sm-11 col-12 p-5">
+                <div class="d-flex flex-column w-100 m-auto p-3 accountFormContainer">
+                    <div>
+                        <h1 style="text-align: center;">Register account</h1>
+                        <div class="alert p-2 mb-1 bg-danger text-white" id="errorBanner"></div>
+                    </div>
+
+                    <div>
+                        <form class="d-flex flex-column" id="accountForm">
+                            <label for="firstName">First Name</label>
+                            <input class="form-text" type="text" id="firstName" name="firstName" placeholder="First name..." minlength="1" maxlength="32" required>
+
+                            <label for="lastName">Last Name</label>
+                            <input class="form-text" type="text" id="lastName" name="lastName" placeholder="First name..." minlength="1" maxlength="32" required>
+
+                            <label for="username">Username</label>
+                            <input class="form-text" type="text" id="username" name="username" placeholder="Username..." minlength="4" maxlength="16" required>
+
+                            <label for="password">Password</label>
+                            <input class="form-text" type="password" id="password" name="password" placeholder="Password..." minlength="4" maxlength="64" required>
+
+                            <button type="submit" class="btn btn-tertiary">Submit</button>
+                        </form>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <hr style="height: 6px; width: 100%;">
+                        <h6><a href="/Account/Login">Or log in as customer</a></h6>
+                        <h6><a href="/Account/AdminLogin">Or log in as admin</a></h6>
+                    </div>
+                    
+                </div>
+
+            </div>
+        </main>
+        <!--FOOTER-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+        <script src="../js/accountFormError.js"></script>
+    </body>
+</html>

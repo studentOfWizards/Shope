@@ -4,6 +4,8 @@ const fs = require('fs')
 
 
 const app = express()
+app.use(express.json())
+app.use(express.urlencoded())
 
 const PORT = 3000
 const IP = '192.168.0.33'
@@ -22,9 +24,9 @@ function sendTemplatedFile(req, res, fileName, args) {
     html = html.replace('<!--FOOTER-->', footer)
 
     if (args) {
-        let keys = args.keys()
+        let keys = Object.keys(args)
         keys.forEach(key => {
-            html = html.replace(`<!--${key}-->`, args[key])
+            html = html.replace(`${key}`, args[key])
         });
     }
     res.send(html)
@@ -34,6 +36,7 @@ module.exports = sendTemplatedFile
 
 const productsRouter = app.use('/Products', require('./routes/products.js'))
 const apiRouter = app.use('/api', require('./routes/api.js'))
+const accountRouter = app.use('/Account', require('./routes/account.js'))
 
 app.get('/', (req, res) => {
     sendTemplatedFile(req, res, "index.html")

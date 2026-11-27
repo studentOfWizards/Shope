@@ -1,8 +1,40 @@
 body {background-color: rgb(224, 224, 224);}
 
+nav, footer {
+    background-color: azure;
+}
+
+footer {border-top: 3px solid black;}
+
 a {color: inherit;}
+
+a:hover {
+    text-decoration: underline;
+    font-weight: bolder;}
 
 .gridProductContainer {
     border: 3px solid black;
     text-align: center;
+}
+
+.accountFormContainer {
+    background-color: azure;
+    border: 3px black solid;
+}
+
+.accountErrorBanner {
+    background-color: brown;
+}
+
+#errorBanner {
+    visibility: hidden;
+}
+
+.btn:hover {
+    text-decoration: underline;
+    background-color: aqua;
+}
+
+#errorBanner {
+    white-space: pre;
 }

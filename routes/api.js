@@ -22,13 +22,13 @@ router.get('/products', (req, res) => {
         results = results.filter((product) => product.product_price < Number(maxPrice))
         console.log("2",results)
     }
-console.log("search:", search)
-    if (search) {
+    console.log("search:", search)
+    if (search != "undefined"  && search != undefined) {
         results = results.filter((product) => product.product_name.includes(search))
         console.log("3",results)
     }
-console.log("category:", category)
-    if (category != "all") {
+    console.log("category:", category)
+    if (category != "all" && category != undefined) {
         results = results.filter((product) => product.product_category == category)
         console.log("4",results)
     }
