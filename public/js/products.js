@@ -1,7 +1,7 @@
 async function getProducts() {
     let params = window.location.search
     console.log(params)
-    const response = await fetch(`http://localhost:3000/api/products${params}`)
+    const response = await fetch(`https://localhost:8443/api/products${params}`)
     if (!response.ok) {
         throw new Error("Error - failed to retrieve products.")
     }
@@ -10,7 +10,7 @@ async function getProducts() {
 }
 
 async function getCategories() {
-    const response = await fetch('http://localhost:3000/api/products/categories')
+    const response = await fetch('https://localhost:8443/api/products/categories')
 
     if (!response.ok) {
         throw new Error("Error - failed to retrieve categories.")

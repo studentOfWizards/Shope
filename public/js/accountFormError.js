@@ -1,4 +1,5 @@
 let accountForm = document.getElementById("accountForm")
+
 accountForm.addEventListener('submit', async (e) => {
     const formData = Object.fromEntries(new FormData(accountForm))
     console.log(formData)
@@ -16,7 +17,6 @@ accountForm.addEventListener('submit', async (e) => {
         const error = await res.json()
         console.log(error.error)
         banner.textContent = error.error
-        
         banner.style.visibility = "visible"
     }
     else {

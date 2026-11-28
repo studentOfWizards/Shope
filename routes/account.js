@@ -3,23 +3,23 @@ const bcrypt = require('bcrypt')
 
 const db = require('../db.js')
 const sendTemplatedFile  = require('../app.js')
-
+var { isAuthenticated, isAdmin } = require('../auth.js')
+console.log(isAuthenticated)
 const router = express.Router()
 
-function isAuthenticated(req, res, next) {
-    console.log("RSU", req.session.user)
-    if (req.session.user) {console.log("LOGGED IN"); next()}
-    else next('route')
-}
+
+// Account Routes
 
 router.get('/', isAuthenticated, (req, res) => {
-    console.log("Account")
     sendTemplatedFile(req, res, "account.html")
 })
 
 router.get('/', (req, res) => {
     res.redirect('/Account/Login')
 })
+
+
+// Register  Routes
 
 router.get('/Register', isAuthenticated, (req, res) => {
     res.redirect('/Account')
@@ -71,6 +71,8 @@ router.post('/Register', async (req, res) => {
     return
 })
 
+// AdminLogin Routes
+
 router.get('/AdminLogin', isAuthenticated, (req, res) => {
     res.redirect('/Account')
 })
@@ -96,7 +98,9 @@ router.post('/AdminLogin', async (req, res) => {
     else {
         const match = await bcrypt.compare(password, adminUser[0].admin_hashedPassword)
         if (match) {
-            return res.send("200")
+            req.session.user = adminUser[0].admin_username
+            req.session.admin = true
+            res.redirect('/Account')
         }
         else {
             return res.status(401).json({error: 'Incorrect username or password.'})
@@ -104,6 +108,8 @@ router.post('/AdminLogin', async (req, res) => {
     }
     }
 )
+
+// Login Routes
 
 router.get('/Login', isAuthenticated, (req, res) => {
     res.redirect('/Account')
@@ -131,6 +137,7 @@ router.post('/Login', async (req, res) => {
         const match = await bcrypt.compare(password, customer[0].customer_hashedPassword)
         if (match) {
             req.session.user = customer[0].customer_username
+            req.session.admin = false
             res.redirect('/Account')
         }
         else {

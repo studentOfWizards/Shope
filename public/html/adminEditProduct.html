@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Title</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous">
+        <link href="/public/css/style.css" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    </head>
+
+    <body>
+        <!--HEADER-->
+        <main>
+            <div id="errorBanner"></div>
+            <p>Enter the ID of the product you wish to edit.</p>
+            <form id="productIdForm">
+                <label for="productId">Product Id</label>
+                <input id="productId" name="productId" type="number" maxlength="64" required>
+            </form>
+
+            <form id="productForm" data-method="PUT">
+
+                <label for="productName">Product Name</label>
+                <input id="productName" name="productName" type="text" maxlength="64" required>
+
+                <label for="productDescription">Product Description</label>
+                <input id="productDescription" name="productDescription" type="text" maxlength="255" required>
+
+                <label for="productCategory">Product Category</label>
+                <input id="productCategory" name="productCategory" type="text" minlength="1" maxlength="16" required>
+
+                <label for="productPrice">Product Price</label>
+                <input id="productPrice" name="productPrice" type="number" min="0.01" max="9999.99" step=".01" required>
+
+                <label for="productStock">Product Stock</label>
+                <input id="productStock" name="productStock" type="number" min="0" max="999" required>
+
+                <input type="submit">
+            </form>
+        </main>
+        <!--FOOTER-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-/bQdsTh/da6pkI1MST/rWKFNjaCP5gBSY4sEBT38Q/9RBh9AH40zEOg7Hlq2THRZ" crossorigin="anonymous"></script>
+        <script src="../js/productPutForm.js"></script>
+        <script src="../js/productFormError.js"></script>
+    </body>
+</html>

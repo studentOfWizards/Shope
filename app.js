@@ -4,6 +4,7 @@ const express = require('express')
 const session = require('express-session')
 const path = require('path')
 const fs = require('fs')
+const db = require('./db.js')
 var key = fs.readFileSync(__dirname + '/certs/example.key');
 var cert = fs.readFileSync(__dirname + '/certs/example.crt');
 var options = {
@@ -51,7 +52,12 @@ const productsRouter = app.use('/Products', require('./routes/products.js'))
 const apiRouter = app.use('/api', require('./routes/api.js'))
 const accountRouter = app.use('/Account', require('./routes/account.js'))
 
+
+
 app.get('/', (req, res) => {
+    console.log(req)
+    console.log(req.isAuthenticated)
+    console.log(req.isAdmin)
     sendTemplatedFile(req, res, "index.html")
 })
 
@@ -64,5 +70,6 @@ server.listen(8080, () => {
 var server = https.createServer(options, app);
 
 server.listen(8443, () => {
+    console.log(db.prepare('SELECT * FROM products').all())
     console.log("Listening at https://localhost:8443/")
 })
